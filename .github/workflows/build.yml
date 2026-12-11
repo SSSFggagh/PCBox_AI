@@ -16,16 +16,20 @@ jobs:
             mingw-w64-ucrt-x86_64-openal
             mingw-w64-ucrt-x86_64-fluidsynth
             mingw-w64-ucrt-x86_64-qt6
+            mingw-w64-ucrt-x86_64-make
       - name: Configure
         shell: msys2 {0}
         run: |
           mkdir -p build && cd build
-          cmake .. -G "MinGW Makefiles"
+          cmake .. -G "MinGW Makefiles" ^
+            -DCMAKE_MAKE_PROGRAM=/ucrt64/bin/mingw32-make.exe ^
+            -DCMAKE_C_COMPILER=/ucrt64/bin/gcc.exe ^
+            -DCMAKE_CXX_COMPILER=/ucrt64/bin/g++.exe
       - name: Build
         shell: msys2 {0}
         run: |
           cd build
-          cmake --build . --config Release
+          /ucrt64/bin/mingw32-make.exe -j4
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
