@@ -73,7 +73,7 @@ jobs:
         shell: msys2 {0}
         run: |
           cd build
-          /ucrt64/bin/mingw32-make.exe -j4 VERBOSE=1 2>&1 | tail -200
+          /ucrt64/bin/mingw32-make.exe -j4 VERBOSE=1 2>&1 | tail -500
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
