@@ -19,16 +19,15 @@ jobs:
       - name: Configure
         shell: msys2 {0}
         run: |
-          cd PCBox-6.0
           mkdir -p build && cd build
           cmake .. -G "MinGW Makefiles"
       - name: Build
         shell: msys2 {0}
         run: |
-          cd PCBox-6.0/build
+          cd build
           cmake --build . --config Release
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: pcbox-windows
-          path: PCBox-6.0/build/pcbox.exe
+          path: build/pcbox.exe
