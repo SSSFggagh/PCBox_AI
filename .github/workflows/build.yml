@@ -27,7 +27,6 @@ jobs:
             mingw-w64-ucrt-x86_64-zstd
             mingw-w64-ucrt-x86_64-openssl
             mingw-w64-ucrt-x86_64-curl
-            mingw-w64-ucrt-x86_64-libdiscord
             mingw-w64-ucrt-x86_64-libpcap
             mingw-w64-ucrt-x86_64-libjpeg-turbo
             mingw-w64-ucrt-x86_64-libtiff
