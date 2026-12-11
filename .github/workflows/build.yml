@@ -20,6 +20,48 @@ jobs:
             mingw-w64-ucrt-x86_64-libslirp
             mingw-w64-ucrt-x86_64-rtmidi
             mingw-w64-ucrt-x86_64-libserialport
+            mingw-w64-ucrt-x86_64-libsndfile
+            mingw-w64-ucrt-x86_64-libpng
+            mingw-w64-ucrt-x86_64-zlib
+            mingw-w64-ucrt-x86_64-lz4
+            mingw-w64-ucrt-x86_64-zstd
+            mingw-w64-ucrt-x86_64-openssl
+            mingw-w64-ucrt-x86_64-curl
+            mingw-w64-ucrt-x86_64-libdiscord
+            mingw-w64-ucrt-x86_64-libpcap
+            mingw-w64-ucrt-x86_64-libjpeg-turbo
+            mingw-w64-ucrt-x86_64-libtiff
+            mingw-w64-ucrt-x86_64-libwebp
+            mingw-w64-ucrt-x86_64-glew
+            mingw-w64-ucrt-x86_64-glfw
+            mingw-w64-ucrt-x86_64-angleproject
+            mingw-w64-ucrt-x86_64-vulkan
+            mingw-w64-ucrt-x86_64-spirv-tools
+            mingw-w64-ucrt-x86_64-shaderc
+            mingw-w64-ucrt-x86_64-libepoxy
+            mingw-w64-ucrt-x86_64-gst-plugins-base
+            mingw-w64-ucrt-x86_64-gstreamer
+            mingw-w64-ucrt-x86_64-orc
+            mingw-w64-ucrt-x86_64-libvorbis
+            mingw-w64-ucrt-x86_64-libogg
+            mingw-w64-ucrt-x86_64-flac
+            mingw-w64-ucrt-x86_64-speex
+            mingw-w64-ucrt-x86_64-opus
+            mingw-w64-ucrt-x86_64-mpg123
+            mingw-w64-ucrt-x86_64-faad2
+            mingw-w64-ucrt-x86_64-lame
+            mingw-w64-ucrt-x86_64-munt
+            mingw-w64-ucrt-x86_64-portaudio
+            mingw-w64-ucrt-x86_64-portmidi
+            mingw-w64-ucrt-x86_64-rtaudio
+            mingw-w64-ucrt-x86_64-rtmidi
+            mingw-w64-ucrt-x86_64-libsamplerate
+            mingw-w64-ucrt-x86_64-libsndfile
+            mingw-w64-ucrt-x86_64-libcdio
+            mingw-w64-ucrt-x86_64-libcdio-paranoia
+            mingw-w64-ucrt-x86_64-libdvdcss
+            mingw-w64-ucrt-x86_64-libdvdread
+            mingw-w64-ucrt-x86_64-libdvdnav
       - name: Configure
         shell: msys2 {0}
         run: |
@@ -32,7 +74,7 @@ jobs:
         shell: msys2 {0}
         run: |
           cd build
-          /ucrt64/bin/mingw32-make.exe -j4 VERBOSE=1 2>&1 | head -200
+          /ucrt64/bin/mingw32-make.exe -j4 VERBOSE=1 2>&1 | tail -200
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
