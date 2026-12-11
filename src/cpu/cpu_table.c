@@ -10925,24 +10925,7 @@ const cpu_family_t cpu_families[] = {
                 .cache_write_cycles = 19,
                 .atclk_div          = 96
             },
-            { /* Cascades - 2MB L2, 133MHz FSB */
-                .name               = "933/2M",
-                .cpu_type           = CPU_PENTIUM3,
-                .fpus               = fpus_internal,
-                .rspeed             = 933333333,
-                .multi              = 7.0,
-                .voltage            = 2050,
-                .edx_reset          = 0x6a4,
-                .cpuid_model        = 0x6a4,
-                .cyrix_id           = 0,
-                .cpu_flags          = CPU_SUPPORTS_DYNAREC | CPU_REQUIRES_DYNAREC,
-                .mem_read_cycles    = 87,
-                .mem_write_cycles   = 87,
-                .cache_read_cycles  = 23,
-                .cache_write_cycles = 23,
-                .atclk_div          = 112
-            },
-            { /* Cascades - 2MB L2, 133MHz FSB */
+                       { /* Cascades - 2MB L2, 133MHz FSB */
                 .name               = "1000/2M",
                 .cpu_type           = CPU_PENTIUM3,
                 .fpus               = fpus_internal,
@@ -10957,7 +10940,11 @@ const cpu_family_t cpu_families[] = {
                 .mem_write_cycles   = 90,
                 .cache_read_cycles  = 25,
                 .cache_write_cycles = 25,
-                .
+                .atclk_div          = 120
+            },
+            { .name = "", 0 }
+        }
+    },
     { .package = 0, 0 }
   // clang-format on
 };
